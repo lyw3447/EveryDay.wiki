@@ -6,4 +6,4 @@
 
 3. [글쓴이 저장]()
 
-4. [HGU SHOP 지도](https://github.com/lyw3447/EveryDay/wiki/3.-HGU-SHOP-%EC%B9%B4%EC%B9%B4%EC%98%A4%EC%A7%80%EB%8F%84-API)
+4. [HGU SHOP 지도](https://github.com/lyw3447/EveryDay/wiki/HGU-SHOP-%EC%B9%B4%EC%B9%B4%EC%98%A4%EC%A7%80%EB%8F%84-API)
