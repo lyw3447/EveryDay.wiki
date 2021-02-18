@@ -15,21 +15,23 @@ _https://apis.map.kakao.com/web/guide/ 를 통해 키 발급과정을 자세히 
 
 ## 1. 화면에 지도를 띄우도록 합니다.
 
-![image](https://user-images.githubusercontent.com/49421260/108342500-39d86380-721e-11eb-8885-eb9c5f395df5.png)
+<img width="600" alt="스크린샷 2021-02-18 오후 7 22 11" src="https://user-images.githubusercontent.com/49421260/108342500-39d86380-721e-11eb-8885-eb9c5f395df5.png">
 
 위의 코드를 통해 지도를 띄울 수 있습니다.
 
 ## 2. 화면에 표기할 HGUshop의 위치를 배열로 만듭니다.
 
-![image](https://user-images.githubusercontent.com/49421260/108343083-e286c300-721e-11eb-8a13-e98103655f95.png)
+<img width="500" alt="스크린샷 2021-02-18 오후 7 22 11" src="https://user-images.githubusercontent.com/49421260/108343083-e286c300-721e-11eb-8a13-e98103655f95.png">
 
 ## 3. 만든 배열을 사용하여 그 위치에 마커를 띄웁니다.
 
-![image](https://user-images.githubusercontent.com/49421260/108343193-02b68200-721f-11eb-885f-b42f681b3c1a.png)
+<img width="600" alt="스크린샷 2021-02-18 오후 7 22 11" src="https://user-images.githubusercontent.com/49421260/108343193-02b68200-721f-11eb-885f-b42f681b3c1a.png">
+
 
 ## 4. 마커 위에, 카테고리별로 배경색상을 다르게한 인포윈도우를 띄웁니다.
 
-![image](https://user-images.githubusercontent.com/49421260/108343277-1b269c80-721f-11eb-932a-2d88c1f5c3c5.png)
+<img width="600" alt="스크린샷 2021-02-18 오후 7 22 11" src="https://user-images.githubusercontent.com/49421260/108343277-1b269c80-721f-11eb-932a-2d88c1f5c3c5.png">
+
 
 
 ++ 추가적으로 HGUshop의 위치를 db에 저장하여 위치를 db로부터 불러오는 것을 구현해보고자 합니다.
