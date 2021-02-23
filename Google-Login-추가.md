@@ -13,7 +13,8 @@
 * 승인된 자바스크립트 원본에는 별다른 URL을 추가해주지 않았다. localhost를 등록해주었다. (http://localhost:8080)
 
 * 승인된 리디렉션 URl는 구글 인증 후(사용자가 권한 부여 흐름을 완료한 후) API 서버가 사용자를 리디렉션 하는 위치라고 한다. (정보를 보낼 uri라고 한다. ) 그래서 localhost와, heroku전부 등록해주었다. 
-(http://localhost:8080/myapp/login/oauth2callback) 
+(http://localhost:8080/myapp/login/oauth2callback) -> local test용
+(http://herokuapp.com/myapp/login/oauth2callback) -> heroku deploy
 
 * /oauth2callback이란 페이지에서 구글 로그인을 했을 때의 페이지 이동을 나타내는데 이때의 값까지 포함한 링크도 승인된 리디렉션 URI에 포함해주었다.
 
@@ -27,73 +28,88 @@
 
 [pom.xml](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/pom.xml)
 
-<img width="426" alt="스크린샷 2021-02-05 오후 4 34 09" src="https://user-images.githubusercontent.com/43979679/107003346-f9192d00-67cf-11eb-9d57-27f7eb9b6efc.png">
+<img width="503" alt="스크린샷 2021-02-23 오후 3 31 27" src="https://user-images.githubusercontent.com/43979679/108809449-34976200-75ec-11eb-8b6c-0ce62d0c062c.png">
 
 먼저 구글 로그인에 필요한 library를 추가한다.
+* lombok
+ 
+* jaxb-api
+
+* jackson-core
+
+* jackson-databind
+
+* jackson-annotations
 
 
-## 3. servlet-context.xml
+여기서 세 가지 jackson의 버전이 모두 같아야 하기 때문에 pom.xml 상단 부분에서 아래와 같이 버전 설정을 해주어 통일시켰다.
 
-[servlet-context.xml](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/webapp/WEB-INF/spring/appServlet/servlet-context.xml)
-
-여기에선 google Class Bean 설정하는 곳으로, 크게 두 가지 정보를 추가해야 한다.
-
-### googleConnectionFactory
-
-<img width="599" alt="스크린샷 2021-02-05 오후 4 34 48" src="https://user-images.githubusercontent.com/43979679/107003400-10f0b100-67d0-11eb-8737-e1fb38a7ec46.png">
-
-먼저 앞 단계에서 생성한 OAuth 클라이언트 ID와 클라이언트 보안 비밀을 입력해 주면 된다.
-
-### googleOAuth2Parameters
-
-<img width="601" alt="스크린샷 2021-02-05 오후 4 34 59" src="https://user-images.githubusercontent.com/43979679/107003416-177f2880-67d0-11eb-8622-77aac96aa14a.png">
-
-그리고 다른 하나의  <beans:bean>에서는 두 <beans:property name=“ ”  value=“ ” />가 있는데, 윗 줄은 사진과 같이 <property name="scope" value="https://www.googleapis.com/auth/plus.me"/> 를 똑같이 입력해 주면 되고 아래 **redirectUri**에서는 추가해준 승인된 리디렉션 URI를 입력하면 된다. 
-
-현재 이 웹서비스는 local에서와 Heroku에서도 실행시키기 때문에 heroku deploy를 할 때는 아래 heroku 주소를 입력해 주어야 한다.
-
-**redirectUri** 의 value 대해 다시 설명하자면, 이 프로젝트의 경우 구글 로그인이 완료되면 LoginController를 통해 **/login/oauth2callback** 로 request mapping된 주소가 실행된다. 
-
-즉 이 부분은 /login/login 을 통해 로그인이 실행되면 /login/loginOk를 통해 메인 페이지인 /main/csee가 실행되는 순서와 같이, 구글 로그인이 완료되었을 때 실행될 request mapping 주소를 입력해 주면 된다.
+<img width="485" alt="스크린샷 2021-02-23 오후 3 34 15" src="https://user-images.githubusercontent.com/43979679/108809612-99eb5300-75ec-11eb-94f6-d5ec1ca1c6fd.png"> --> jackson
 
 
-## 4. LoginController.java
-
-[LoginController.java](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/java/com/mycompany/myapp/LoginController.java)
-
-<img width="603" alt="스크린샷 2021-02-05 오후 4 46 08" src="https://user-images.githubusercontent.com/43979679/107004452-a6407500-67d1-11eb-8b73-1c10c163608a.png">
-
-<img width="603" alt="스크린샷 2021-02-05 오후 4 46 16" src="https://user-images.githubusercontent.com/43979679/107004461-ab052900-67d1-11eb-898c-b6cb095ecb05.png">
-
-* `OAuth2Operations oauthOperations = googleConnectionFactory.getOAuthOperations();
-String url = oauthOperations.buildAuthorizeUrl(GrantType.AUTHORIZATION_CODE, googleOAuth2Parameters);`
-를 통해 url이라는 변수에 구글 로그인을 하게하는 것을 저장한다.
-
-* **model.addAttribute** 를 통해 url의 내용을 “google_url”의 이름으로 저장한다. => 이 코드가 있기에 login.jsp에서 ${google_url}을 클릭했을 때 구글 로그인이 가능하도록 한다.
-
-* servlet-context.xml에 추가한 **redirectUri** 를 통해, 구글 로그인 이후에 API서버가 사용자를 리디렉션 하는 위치를 결정한다.
-
-* http://localhost:8080/myapp/login/oauth2callback 위치에 리디렉션이 되며, LoginController.java에서 **/oauth2callback** 일 때 cseelist를 리턴해주기 때문에 결과적으로는 구글 로그인이 성공하면 cseelist페이지로 이동하게 된다.
-
-* model.,addAttribute를 통해 cseeService.getCseeList()의 내용을 “list”의 이름으로 저장한다. => 이 코드가 있기에 cseelist페이지로 이동했을 때, db에 있는 정보들을 불러와서 게시글을 볼 수 있게 된다.
-
-
-
-## 5. login.jsp
+## 3. login.jsp
 
 [login.jsp](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/webapp/WEB-INF/views/login.jsp)
 
-<img width="604" alt="스크린샷 2021-02-05 오후 4 44 30" src="https://user-images.githubusercontent.com/43979679/107004292-6bd6d800-67d1-11eb-9d21-096ca29aa80a.png">
+1. 먼저 google login 버튼을 추가한다.
 
-여기에서 <a href=”${google_url}”>Google Login</a> 은 구글 로그인 화면으로 이동 시키는 URL이다. 구글 로그인이 정상적으로 완료되면 /login/oauth2callback url이 실행된다. 
+<img width="447" alt="스크린샷 2021-02-23 오후 3 40 00" src="https://user-images.githubusercontent.com/43979679/108809986-678e2580-75ed-11eb-967f-6d7258ae3ddf.png">
+
+2. <script></script> 작성
+
+<img width="1043" alt="스크린샷 2021-02-23 오후 3 53 53" src="https://user-images.githubusercontent.com/43979679/108810832-580fdc00-75ef-11eb-9b4b-78937e287533.png">
+
+
+구글로그인 버튼이 눌려지면 **onClickGoogleLogin** 이 실행되는데 여기에 아래와 같이 입력한다.
+
+`window.location.replace("https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENT_ID를_입력&redirect_uri=RIDIRECT_URI_입력&response_type=code&scope=email%20profile%20openid&access_type=offline");`
+
+* **CLIENT_ID** 의 경우 이전에 구글 개발자 페이지에서 발급받은 ID를 입력하면 된다.
+
+* **RIDIRECT_URI** 의 경우, 이 프로젝트에서는 **http://localhost:8080/myapp/login/oauth2callback** 로 설정했는데, 이것은 즉 구글 로그인이 되면서 Login controller에서 /login/oauth2callback 로 request mapping된 함수가 실행된다.
+
+## 4. GoogleOAuthRequest, Response.java 생성
+
+[GoogleOAuthRequest.java](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/java/com/mycompany/myapp/member/GoogleOAuthRequest.java)
+
+[GoogleOAuthResponse.java](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/java/com/mycompany/myapp/member/GoogleOAuthResponse.java)
+
+<img width="275" alt="스크린샷 2021-02-23 오후 4 21 09" src="https://user-images.githubusercontent.com/43979679/108812835-2862d300-75f3-11eb-9905-926235f616a5.png">
+
+<img width="332" alt="스크린샷 2021-02-23 오후 4 22 52" src="https://user-images.githubusercontent.com/43979679/108812961-64963380-75f3-11eb-8e0e-fcdd007692bf.png">
+
+두 class에서 위와 같은 변수를 만들고 getters, setters를 생성한다
+
+
+
+## 5. LoginController.java
+
+[LoginController.java](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/java/com/mycompany/myapp/LoginController.java) 
+
+<img width="659" alt="스크린샷 2021-02-23 오후 4 04 38" src="https://user-images.githubusercontent.com/43979679/108811577-d7ea7600-75f0-11eb-9c71-03a6283eac1c.png">
+
+<img width="876" alt="스크린샷 2021-02-23 오후 3 58 10" src="https://user-images.githubusercontent.com/43979679/108811085-f00dc580-75ef-11eb-8463-f0af1addf3d3.png"> --> **/login/oauth2callback**
+
+위의 사진 속 코드에서는 Google OAuth Access Token을 발급받아 사용자의 정보를 **userInfo** 에 저장해준다.
+
+<img width="479" alt="스크린샷 2021-02-23 오후 4 06 59" src="https://user-images.githubusercontent.com/43979679/108811751-2b5cc400-75f1-11eb-9b99-1b65c5c86c50.png">
+
+여기에선 사용자의 정보를 가지고 member db table에 email, username, userid 를 저장해준뒤 **loginvo** 를 통해 로그인을 해주어 main/csee 로 url로 넘겨주게 된다.
 
 
 ## 최종 결과
 
 <img width="355" alt="스크린샷 2021-02-05 오후 4 44 39" src="https://user-images.githubusercontent.com/43979679/107004312-709b8c00-67d1-11eb-8600-69233b7b590a.png">
 
+<img width="300" alt="스크린샷 2021-02-23 오후 4 10 47" src="https://user-images.githubusercontent.com/43979679/108812085-d1103300-75f1-11eb-81e2-740c3888487f.png">
+
+<img width="1000" alt="스크린샷 2021-02-23 오후 4 12 33" src="https://user-images.githubusercontent.com/43979679/108812144-f309b580-75f1-11eb-8120-41fdfd4df758.png">
 
 ## 참고 사이트
+
+(https://gdtbgl93.tistory.com/182)
+
+(https://nect2r.tistory.com/9) 위의 블로그와 내용이 비슷하지만, controller에서 에러가 나는 부분이 있어 조금씩 이 블로그를 보고 변경했다.
 
 ### 코드 참고
 
