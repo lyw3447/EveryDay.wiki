@@ -12,15 +12,14 @@
 
 * 승인된 자바스크립트 원본에는 별다른 URL을 추가해주지 않았다. localhost를 등록해주었다. http://localhost:8080
 
-* 승인된 리디렉션 URl는 구글 인증 후(사용자가 권한 부여 흐름을 완료한 후) API 서버가 사용자를 리디렉션 하는 위치라고 한다. (정보를 보낼 uri라고 한다. ) 그래서 localhost와, heroku전부 등록해주었다. 
-(http://localhost:8080/myapp/login/oauth2callback) -> local test용
-(http://herokuapp.com/myapp/login/oauth2callback) -> heroku deploy
+* 승인된 리디렉션 URl는 구글 인증 후(사용자가 권한 부여 흐름을 완료한 후) API 서버가 사용자를 리디렉션 하는 위치이다. 즉, access token을 발급받기 위해 사용할 Authentication Code을 전달해주는 경로가 된다. 구글 로그인이 되면 해당 url로 이동한다. 그래서 localhost와, heroku의 url을 전부 등록해주었다. 
 
-* /oauth2callback이란 페이지에서 구글 로그인을 했을 때의 페이지 이동을 나타내는데 이때의 값까지 포함한 링크도 승인된 리디렉션 URI에 포함해주었다.
+http://localhost:8080/myapp/login/oauth2callback -> local test용
 
-이렇게 작성을 해주고
+http://herokuapp.com/myapp/login/oauth2callback -> heroku deploy
 
-웹 애플리케이션의 클라이언트 ID에가서 **'클라이언트 ID’** 와 **‘클라이언트 보안 비밀’** 을 확인해야한다. 나중에 servlet-context.xml에 넣어주어야하기 때문이다.
+
+그리고 웹 애플리케이션의 클라이언트 ID에가서 **'클라이언트 ID’** 와 **‘클라이언트 보안 비밀’** 을 확인해야한다. 나중에 Login controller의 /oauth2callback 에서 사용하기 때문이다.
 
 
 
@@ -55,6 +54,7 @@
 
 <img width="447" alt="스크린샷 2021-02-23 오후 3 40 00" src="https://user-images.githubusercontent.com/43979679/108809986-678e2580-75ed-11eb-967f-6d7258ae3ddf.png">
 
+
 2. <script></script> 작성
 
 <img width="1043" alt="스크린샷 2021-02-23 오후 3 53 53" src="https://user-images.githubusercontent.com/43979679/108810832-580fdc00-75ef-11eb-9b4b-78937e287533.png">
@@ -68,6 +68,7 @@
 
 * **RIDIRECT_URI** 의 경우, 이 프로젝트에서는 **http://localhost:8080/myapp/login/oauth2callback** 로 설정했는데, 이것은 즉 구글 로그인이 되면서 Login controller에서 /login/oauth2callback 로 request mapping된 함수가 실행된다.
 
+
 ## 4. GoogleOAuthRequest, Response.java 생성
 
 [GoogleOAuthRequest.java](https://github.com/lyw3447/EveryDay/blob/master/21W_EveryDay/src/main/java/com/mycompany/myapp/member/GoogleOAuthRequest.java)
@@ -78,7 +79,7 @@
 
 <img width="332" alt="스크린샷 2021-02-23 오후 4 22 52" src="https://user-images.githubusercontent.com/43979679/108812961-64963380-75f3-11eb-8e0e-fcdd007692bf.png">
 
-두 class에서 위와 같은 변수를 만들고 getters, setters를 생성한다
+두 class에서 위와 같이 token 생성에 관련된 정보를 담을 변수를 만을어준다.
 
 
 
