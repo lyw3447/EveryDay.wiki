@@ -10,7 +10,7 @@
 
 * 이름은 현재 진행중인 프로젝트 이름으로 정했다. (21W_EveryDay)
 
-* 승인된 자바스크립트 원본에는 별다른 URL을 추가해주지 않았다. localhost를 등록해주었다. (http://localhost:8080)
+* 승인된 자바스크립트 원본에는 별다른 URL을 추가해주지 않았다. localhost를 등록해주었다. http://localhost:8080
 
 * 승인된 리디렉션 URl는 구글 인증 후(사용자가 권한 부여 흐름을 완료한 후) API 서버가 사용자를 리디렉션 하는 위치라고 한다. (정보를 보낼 uri라고 한다. ) 그래서 localhost와, heroku전부 등록해주었다. 
 (http://localhost:8080/myapp/login/oauth2callback) -> local test용
