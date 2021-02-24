@@ -107,9 +107,11 @@
 
 ## 참고 사이트
 
-(https://gdtbgl93.tistory.com/182)
+* https://gdtbgl93.tistory.com/182
 
-(https://nect2r.tistory.com/9) 위의 블로그와 내용이 비슷하지만, controller에서 에러가 나는 부분이 있어 조금씩 이 블로그를 보고 변경했다.
+* https://nect2r.tistory.com/9 
+
+두번째 블로그는 위의 블로그와 내용이 비슷하지만, controller에서 에러가 나는 부분이 있어 조금씩 이 블로그를 보고 변경했다.
 
 ### 코드 참고
 
