@@ -40,6 +40,8 @@ http://herokuapp.com/myapp/login/oauth2callback -> heroku deploy
 
 * jackson-annotations
 
+_ Jackson: Java Object를 JSON으로 변환하거나 JSON을 Java Object로 변환하는데 사용할 수 있는 Java 라이브러리_
+
 
 여기서 세 가지 jackson의 버전이 모두 같아야 하기 때문에 pom.xml 상단 부분에서 아래와 같이 버전 설정을 해주어 통일시켰다.
 
